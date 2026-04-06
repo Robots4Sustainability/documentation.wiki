@@ -102,6 +102,38 @@ ros2 action send_goal right_arm/force_control eddie_ros/action/ForceControl \
   '{ wrench: { force: { x: 5.0, y: 0.0, z: 0.0 }, torque: { x: 0.0, y: 0.0, z: 0.0 } }, duration: 10.0 }'
 ```
 
+| Parameter | Description |
+| --------- | ----------- |
+| `wrench.force` | Desired force at the end-effector (X, Y, Z) in Newtons |
+| `wrench.torque` | Desired torque at the end-effector (X, Y, Z) in Nm |
+| `duration` | Maximum time to apply the wrench (seconds) |
+
+Goals are automatically rejected if:
+- Any force component exceeds 20 N
+- Any torque component exceeds 20 Nm
+- The duration is <= 0
+
+When a force control goal is active, the execute loop switches from the Cartesian PID controller to compute force control. This method applies the desired wrench directly as an external force at the end-effector segment in the inverse dynamics solver, producing the joint torques needed to exert the specified force.
+
+### Tension Detection
+
+The force control action server implements a tension-and-release detection pattern, for tasks like pulling a door component loose:
+
+1. The desired wrench is applied continuously.
+2. The controller monitors the X-axis force reading from the FT sensor.
+3. Phase 1 (Tension): Waits for the measured force to exceed a tension threshold (currently 10 N), indicating the object is being stressed.
+4. Phase 2 (Release): Once tension is detected, waits for the force to drop below a release threshold (currently 5 N), indicating the object has been separated.
+5. On release detection, the goal succeeds and the arm returns to position control mode.
+
+If the duration elapses before the release is detected, the goal times out.
+
+| Result Code | Meaning |
+| ----------- | ------- |
+| `SUCCESS` (0) | Tension detected and object released |
+| `INVALID_WRENCH` (1) | Wrench exceeds safety limits |
+| `CANCELLED` (2) | Goal canceled by user |
+| `TIMEOUT` (3) | Duration elapsed without detecting tension or release |
+
 ### Robotiq Force-Torque Sensor
 
 - Addition to Robif2b
