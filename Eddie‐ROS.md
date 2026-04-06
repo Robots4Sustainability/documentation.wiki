@@ -75,6 +75,12 @@ ros2 action send_goal /right_arm/gripper_control eddie_ros/action/GripperControl
   '{ target_position: 0.0, velocity: 20.0, force: 20.0 }'
 ```
 
+| Parameter | Range | Description |
+| --------- | ----- | ----------- |
+| `target_position` | 0.0 – 100.0 | 0.0 = fully open, 100.0 = fully closed |
+| `velocity` | 0.0+ | Maximum closing/opening speed (omit for default) |
+| `force` | 0.0+ | Maximum gripping force (omit for default) |
+
 The action provides feedback with the current gripper position, velocity, and current draw during execution.
 
 > [!NOTE]
@@ -82,9 +88,19 @@ The action provides feedback with the current gripper position, velocity, and cu
 
 ## Force Control
 
-Eddie-ROS supports direct wrench (force/torque) control at the end-effector. This is used for tasks requiring contact force regulation, such as pulling or pushing objects.
+Eddie-ROS supports direct wrench (force/torque) control at the end-effector. This can be used for tasks requiring contact force regulation, such as pulling or pushing objects.
 
+### Sending Force Commands
 
+Force control is accessed through the force control action server:
+- `right_arm/force_control`
+
+To apply a force in the X direction for up to 10 seconds:
+
+```bash
+ros2 action send_goal right_arm/force_control eddie_ros/action/ForceControl \
+  '{ wrench: { force: { x: 5.0, y: 0.0, z: 0.0 }, torque: { x: 0.0, y: 0.0, z: 0.0 } }, duration: 10.0 }'
+```
 
 ### Robotiq Force-Torque Sensor
 
