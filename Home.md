@@ -2,8 +2,9 @@
 
 ![Overview Diagram](url)
 
-- FSM
-- visualizations
+- text about project goal (sustainability, reuse/recycle etc.)
+- FSM (our pipeline idea)
+- some nice visualizations maybe
 
 # Perception
 
