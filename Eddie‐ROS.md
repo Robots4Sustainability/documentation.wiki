@@ -162,3 +162,7 @@ The wrench measurements are stored in `eddie_state`, containing [Fx, Fy, Fz, Tx,
 ## Error Plots
 
 ## FT Data Plots
+
+When the Robotiq FT-300-S sensor is connected, the raw force-torque measurements are published for monitoring and plotting on the topic `/ft_sensor_data` as `geometry_msgs/WrenchStamped`.
+
+# State Machine
