@@ -12,4 +12,4 @@
 
 # Manipulation
 
-Find all the information on how we are controlling Eddie, the robot platform [[here|Eddie-ROS]].
+Find all the information on how we are controlling Eddie, the robot platform [[here|Eddie‐ROS]].
