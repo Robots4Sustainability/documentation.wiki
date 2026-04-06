@@ -54,7 +54,16 @@ The action provides feedback with the current end-effector pose during execution
 
 ## Cartesian Control
 
-TODO
+The core control mode is Cartesian impedance control. It runs continuously in both the Idle and Execute FSM states:
+
+1. Error computation: The Cartesian error between the target and current end-effector pose is computed using `KDL::diff(target_pose, current_pose)`, yielding a 6DOF twist (3 linear + 3 angular components).
+2. PID control: Six independent PID controllers (one per DOF) convert the Cartesian error into a desired wrench (force/torque) in the world frame: \
+    Position: `pid_{arm}_ee_pos_x`, `pid_{arm}_ee_pos_y`, `pid_{arm}_ee_pos_z` \
+    Orientation: `pid_{arm}_ee_rot_x`, `pid_{arm}_ee_rot_y`, `pid_{arm}_ee_rot_z` \
+    Wrench transformation: The world-frame wrench is transformed into the end-effector frame using the inverse of the rotation matrix.
+3. Inverse dynamics: The desired EE wrench is resolved into joint torques using the KDL Recursive Newton-Euler (RNE) solver, which inherently accounts for gravity compensation. Joint torques are saturated at `KINOVA_TAU_CMD_LIMIT`.
+
+TODO: elbow contraints
 
 ## Gripper Control
 
