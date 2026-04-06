@@ -172,6 +172,10 @@ The wrench measurements are stored in `eddie_state`, containing [Fx, Fy, Fz, Tx,
 
 # Visualizations
 
+Eddie-ROS publishes several ROS 2 topics for real-time monitoring and visualization.
+
+## RViz Robot Visualization
+
 ## Error Plots
 
 ## FT Data Plots
