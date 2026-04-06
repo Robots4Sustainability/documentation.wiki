@@ -208,6 +208,8 @@ Eddie-ROS publishes several ROS 2 topics for real-time monitoring and visualizat
 
 When the Robotiq FT-300-S sensor is connected, the raw force-torque measurements are published for monitoring and plotting on the topic `/ft_sensor_data` as `geometry_msgs/WrenchStamped`.
 
+<img width="1400" height="500" alt="ft_data_1" src="https://github.com/user-attachments/assets/ab8d865a-9841-4d1c-a8fc-1818b0d0de4d" />
+
 # State Machine
 
 Eddie-ROS uses a finite state machine (FSM) to manage the robot's lifecycle. The FSM defines the following states and transitions:
