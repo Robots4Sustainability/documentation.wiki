@@ -63,7 +63,11 @@ The core control mode is Cartesian impedance control. It runs continuously in bo
     Wrench transformation: The world-frame wrench is transformed into the end-effector frame using the inverse of the rotation matrix.
 3. Inverse dynamics: The desired EE wrench is resolved into joint torques using the KDL Recursive Newton-Euler (RNE) solver, which inherently accounts for gravity compensation. Joint torques are saturated at `KINOVA_TAU_CMD_LIMIT`.
 
-TODO: elbow contraints
+Gravity compensation is handled implicitly as part of Cartesian and force control. The RNE inverse dynamics solver computes the full dynamics including gravitational loads. When the target pose matches the current pose (i.e., zero error in Idle), the controller output is effectively pure gravity compensation, holding the arm in place.
+
+### Elbow Contraints
+
+TODO
 
 ## Gripper Control
 
