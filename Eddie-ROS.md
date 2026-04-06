@@ -52,6 +52,29 @@ The action provides feedback with the current end-effector pose during execution
 
 ## Cartesian Control
 
+TODO
+
+## Gripper Control
+
+Each arm can have a Robotiq 2F-85 gripper mounted and connected directly via the Kinova end effector hardware interface (pogo pins). Those grippers can then be controlled through dedicated action servers:
+
+- `right_arm/gripper_control`
+- `left_arm/gripper_control`
+
+To open or close a gripper:
+
+```bash
+# Close the right gripper fully
+ros2 action send_goal /right_arm/gripper_control eddie_ros/action/GripperControl \
+  '{ target_position: 100.0, velocity: 20.0, force: 20.0 }'
+
+# Open the right gripper fully
+ros2 action send_goal /right_arm/gripper_control eddie_ros/action/GripperControl \
+  '{ target_position: 0.0, velocity: 20.0, force: 20.0 }'
+```
+
+The action provides feedback with the current gripper position, velocity, and current draw during execution.
+
 ## Force Control
 
 ### Robotiq Force-Torque Sensor
