@@ -88,6 +88,8 @@ The action provides feedback with the current gripper position, velocity, and cu
 
 ## Force Control
 
+<img width="400" alt="Arm with gripper and force-torque sensor" src="https://github.com/user-attachments/assets/dfcbe145-997f-454f-a8d4-d92dffb6a51f" />
+
 Eddie-ROS supports direct wrench (force/torque) control at the end-effector. This can be used for tasks requiring contact force regulation, such as pulling or pushing objects.
 
 ### Sending Force Commands
@@ -136,7 +138,24 @@ If the duration elapses before the release is detected, the goal times out.
 
 ### Robotiq Force-Torque Sensor
 
-- Addition to Robif2b
+The Robotiq FT-300-S force-torque sensor provides wrench measurements at the end-effector. It is required for force control feedback.
+
+Like the gripper, the FT sensor communicates over a serial (USB) connection. To enable it, pass the COM port as a launch parameter:
+
+```bash
+ros2 launch eddie_ros eddie.launch.py ft_sensor_com_port:=/dev/ttyUSB0
+```
+
+If `ft_sensor_com_port` is left empty (the default), the FT sensor is not accessed and all force-related features that depend on sensor feedback (force control action server, publishing of force-torque data) will not be available.
+
+The sensor is managed through the [robif2b](https://github.com/Robots4Sustainability/robif2b/tree/feature/robotiq-ft-300-s-support) library using the `robif2b_robotiq_ft_nbx` driver struct. The lifecycle is:
+
+1. Configure: The serial device path and wrench output pointer are set.
+2. Start: `robif2b_robotiq_ft_start()` initializes communication.
+3. Update: `robif2b_robotiq_ft_update()` is called every control cycle (in both Idle and Execute states) to read fresh measurements.
+4. Stop: `robif2b_robotiq_ft_stop()` is called during shutdown.
+
+The wrench measurements are stored in `eddie_state`, containing [Fx, Fy, Fz, Tx, Ty, Tz] values.
 
 # Visualizations
 
