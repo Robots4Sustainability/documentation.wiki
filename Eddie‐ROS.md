@@ -193,7 +193,12 @@ Eddie-ROS publishes several ROS 2 topics for real-time monitoring and visualizat
 
 When the Robotiq FT-300-S sensor is connected, the raw force-torque measurements are published for monitoring and plotting on the topic `/ft_sensor_data` as `geometry_msgs/WrenchStamped`.
 
-<img width="1400" height="500" alt="ft_data_1" src="https://github.com/user-attachments/assets/ab8d865a-9841-4d1c-a8fc-1818b0d0de4d" />
+<img alt="ft_data" src="https://github.com/user-attachments/assets/ab8d865a-9841-4d1c-a8fc-1818b0d0de4d" />
+
+This plot shows the FT sensor readings while running a force control goal to push an object on the car door loose.
+
+> [!NOTE]
+> This was a demo run with raised maximum force limits.
 
 # State Machine
 
