@@ -1,10 +1,10 @@
-Eddie ROS is the ROS 2 interface layer for the Eddie mobile manipulator platform. It provides Cartesian impedance control, force control, gripper control, and visualization for one or both Kinova Gen3 7-DOF arms mounted on the Kelo base.
+Eddie-ROS is the ROS 2 interface layer for the Eddie mobile manipulator platform. It provides Cartesian impedance control, force control, gripper control, and visualization for one or both Kinova Gen3 7-DOF arms mounted on the Kelo base.
 
 This wiki covers the current features of the system and how to use them.
 
 # Arm Control
 
-Eddie ROS controls the Kinova Gen3 arms through a real-time torque control loop and supports controlling the left arm, the right arm, or both arms simultaneously.
+Eddie-ROS controls the Kinova Gen3 arms through a real-time torque control loop and supports controlling the left arm, the right arm, or both arms simultaneously.
 
 Which arm(s) to control is determined by the `arm_select` launch parameter. It accepts three values:
 - `right`
@@ -77,7 +77,14 @@ ros2 action send_goal /right_arm/gripper_control eddie_ros/action/GripperControl
 
 The action provides feedback with the current gripper position, velocity, and current draw during execution.
 
+> [!NOTE]
+> Because of the addition of the force-torque sensor, controlling the gripper is currently only possible via USB using the Robotiq hardware interface (separate from the Kinova API). Set `gripper_com_port` in the launch file to the USB serial port (e.g., `/dev/ttyUSB1`). This will launch the Robotiq `ros2_control` node alongside Eddie-ROS.
+
 ## Force Control
+
+Eddie-ROS supports direct wrench (force/torque) control at the end-effector. This is used for tasks requiring contact force regulation, such as pulling or pushing objects.
+
+
 
 ### Robotiq Force-Torque Sensor
 
