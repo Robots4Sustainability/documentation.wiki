@@ -54,19 +54,6 @@ The action provides feedback with the current end-effector pose during execution
 
 ## Cartesian Control
 
-The core control mode is Cartesian impedance control. It runs continuously in both the Idle and Execute FSM states:
-
-1. Error computation: The Cartesian error between the target and current end-effector pose is computed using `KDL::diff(target_pose, current_pose)`, yielding a 6DOF twist (3 linear + 3 angular components).
-2. PID control: Six independent PID controllers (one per DOF) convert the Cartesian error into a desired wrench (force/torque) in the world frame: \
-    Position: `pid_{arm}_ee_pos_x`, `pid_{arm}_ee_pos_y`, `pid_{arm}_ee_pos_z` \
-    Orientation: `pid_{arm}_ee_rot_x`, `pid_{arm}_ee_rot_y`, `pid_{arm}_ee_rot_z` \
-    Wrench transformation: The world-frame wrench is transformed into the end-effector frame using the inverse of the rotation matrix.
-3. Inverse dynamics: The desired EE wrench is resolved into joint torques using the KDL Recursive Newton-Euler (RNE) solver, which inherently accounts for gravity compensation. Joint torques are saturated at `KINOVA_TAU_CMD_LIMIT`.
-
-Gravity compensation is handled implicitly as part of Cartesian and force control. The RNE inverse dynamics solver computes the full dynamics including gravitational loads. When the target pose matches the current pose (i.e., zero error in Idle), the controller output is effectively pure gravity compensation, holding the arm in place.
-
-## Cartesian Control
-
 The core control mode is **Cartesian impedance control**, implemented in the `compute_cartesian_ctrl` method. It runs continuously in both the Idle and Execute FSM states. This allows the arm to reach target poses while maintaining a compliant behavior.
 
 ### Control Loop
@@ -77,6 +64,8 @@ The core control mode is **Cartesian impedance control**, implemented in the `co
    - Orientation: `pid_{arm}_ee_rot_x`, `pid_{arm}_ee_rot_y`, `pid_{arm}_ee_rot_z`
 - **Wrench transformation**: The world-frame wrench is transformed into the end-effector frame using the inverse of the rotation matrix.
 - **Inverse dynamics**: The desired EE wrench is resolved into joint torques using the KDL Recursive Newton-Euler (RNE) solver, which accounts for gravity compensation. Joint torques are saturated at `KINOVA_TAU_CMD_LIMIT`.
+
+Gravity compensation is handled implicitly as part of Cartesian and force control. The RNE inverse dynamics solver computes the full dynamics including gravitational loads. When the target pose matches the current pose (i.e., zero error in Idle), the controller output is effectively pure gravity compensation, holding the arm in place.
 
 ### Elbow Orientation Constraint
 
@@ -90,10 +79,6 @@ The goal of the constraint is to keep the elbow's lateral axis (Y-axis) parallel
 $$\tau_{restore} = K_{tilt} \cdot \text{error} \cdot ({Y}_{local} \times {Z}_{world})$$
    
 - **Wrench:** This torque is applied as an external wrench to the specific elbow segment index in the RNE solver.
-
-### Elbow Contraints
-
-TODO
 
 ## Gripper Control
 
