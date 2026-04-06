@@ -7,8 +7,7 @@
 
 # Perception
 
-- Objects, Subdoor, Table height etc.
-- visualizations
+[Here](https://github.com/Robots4Sustainability/perception/wiki)
 
 # Manipulation
 
