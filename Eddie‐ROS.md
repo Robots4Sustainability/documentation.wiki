@@ -166,3 +166,13 @@ The wrench measurements are stored in `eddie_state`, containing [Fx, Fy, Fz, Tx,
 When the Robotiq FT-300-S sensor is connected, the raw force-torque measurements are published for monitoring and plotting on the topic `/ft_sensor_data` as `geometry_msgs/WrenchStamped`.
 
 # State Machine
+
+Eddie-ROS uses a finite state machine (FSM) to manage the robot's lifecycle. The FSM defines the following states and transitions:
+
+TODO: mermaid diagram here
+
+| State | Behaviour |
+| ----- | --------- |
+| Configure | Initializes hardware (arms, grippers, FT sensor), builds KDL chains, creates action servers and publishers. Transitions to Idle on completion. |
+| Idle | Runs Cartesian control in a hold-position mode (gravity compensation with zero Cartesian error). Monitors execution flags: when an action goal sets a flag, transitions to Execute. |
+| Execute | Runs Cartesian or force control with active targets from action goals. Reads FT sensor data, updates hardware. When all execution flags are cleared (goals completed), transitions back to Idle. |
