@@ -187,7 +187,53 @@ Eddie-ROS publishes several ROS 2 topics for real-time monitoring and visualizat
 
 ## RViz Robot Visualization
 
+The robot can be visualized in real time in RViz2. Eddie-ROS publishes joint states for all configured arms and grippers, allowing the URDF model to be rendered with live joint positions.
+
+### Joint State Publishing
+
+Joint states are published on the `/joint_states` topic at **50 Hz**. The message includes:
+
+- **Joint names**: e.g., `eddie_right_arm_joint_1` through `eddie_right_arm_joint_7`
+- **Gripper joints**: e.g., `eddie_right_arm_robotiq_85_left_knuckle_joint`
+- **Position, velocity, and effort** for each joint
+
+### Launching with RViz
+
+To launch the interface with RViz visualization:
+
+```bash
+# Real robot with RViz
+ros2 launch eddie_ros eddie.launch.py ethernet_if:=<eth_interface> arm_select:=right show_rviz:=true
+
+# Simulation with RViz
+ros2 launch eddie_ros eddie.launch.py use_sim:=true arm_select:=both show_rviz:=true
+```
+
+The launch file handles:
+- Processing the URDF via xacro from the `eddie_description` package
+- Starting the `robot_state_publisher` node
+- Launching RViz2 with the Eddie-specific configuration file
+
 ## Error Plots
+
+Eddie-ROS publishes the Cartesian error (difference between target and current end-effector pose) for each arm, enabling real-time tracking of control performance.
+
+### Published Topics
+
+| Topic | Message Type | Description |
+|-------|-------------|-------------|
+| `/right_arm/cartesian_error` | `geometry_msgs/Twist` | Right arm EE error |
+| `/left_arm/cartesian_error` | `geometry_msgs/Twist` | Left arm EE error |
+
+These are published at **50 Hz**. The `linear` field contains the position error (X, Y, Z in meters) and the `angular` field contains the orientation error (X, Y, Z in radians).
+
+<img width="800" alt="cartesian error visualizer" src="https://github.com/user-attachments/assets/a4cb3897-e203-4456-b943-60b9860d0c6c" />
+
+### How to Plot
+
+**Cartesian Error Visualizer:**
+
+Use the dedicated [Cartesian Error Visualizer](https://github.com/Robots4Sustainability/cart-error-visualizer) tool. Follow the instructions in its repository.
 
 ## FT Data Plots
 
