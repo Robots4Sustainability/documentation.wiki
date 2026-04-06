@@ -171,7 +171,6 @@ Eddie-ROS uses a finite state machine (FSM) to manage the robot's lifecycle. The
 
 ```mermaid
 stateDiagram-v2
-    [*] --> S_START
     S_START --> S_CONFIGURE : E_STEP
     S_CONFIGURE --> S_IDLE : E_CONFIGURE_EXIT
     S_IDLE --> S_IDLE : E_STEP (no goal)
