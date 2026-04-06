@@ -15,3 +15,4 @@
 Find all the information on how we are controlling Eddie, the robot platform [[here|Eddie‐ROS]].
 
 # Pick-Place-FSM Pipeline
+The complete working pipeline is explained [here](https://github.com/Robots4Sustainability/Finite-State-Machine/wiki)
