@@ -30,6 +30,8 @@ ros2 action send_goal /right_arm/arm_control eddie_ros/action/ArmControl \
   '{ target_pose: { position: { x: 0.0, y: 0.0, z: 0.1 }, orientation: { x: 0.0, y: 0.0, z: 0.0, w: 1.0 } } }'
 ```
 
+<img width="512" alt="ee_axis" src="https://github.com/user-attachments/assets/78f22195-332b-462a-bb21-1e23641f8641" />
+
 The target pose is interpreted as a relative transformation from the arm's current end-effector pose. When a goal is received, it is applied as:
 
 ```cpp
