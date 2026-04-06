@@ -176,3 +176,6 @@ TODO: mermaid diagram here
 | Configure | Initializes hardware (arms, grippers, FT sensor), builds KDL chains, creates action servers and publishers. Transitions to Idle on completion. |
 | Idle | Runs Cartesian control in a hold-position mode (gravity compensation with zero Cartesian error). Monitors execution flags: when an action goal sets a flag, transitions to Execute. |
 | Execute | Runs Cartesian or force control with active targets from action goals. Reads FT sensor data, updates hardware. When all execution flags are cleared (goals completed), transitions back to Idle. |
+
+> [!NOTE]
+> In the Idle state, the arms are actively controlled (holding position via gravity compensation).
