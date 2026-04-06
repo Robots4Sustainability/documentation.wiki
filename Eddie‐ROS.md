@@ -169,7 +169,18 @@ When the Robotiq FT-300-S sensor is connected, the raw force-torque measurements
 
 Eddie-ROS uses a finite state machine (FSM) to manage the robot's lifecycle. The FSM defines the following states and transitions:
 
-TODO: mermaid diagram here
+```mermaid
+stateDiagram-v2
+    [*] --> S_START
+    S_START --> S_CONFIGURE : E_STEP
+    S_CONFIGURE --> S_IDLE : E_CONFIGURE_EXIT
+    S_IDLE --> S_IDLE : E_STEP (no goal)
+    S_IDLE --> S_EXECUTE : E_IDLE_EXIT_EXECUTE (goal received)
+    S_IDLE --> S_COMPILE : E_IDLE_EXIT_COMPILE
+    S_COMPILE --> S_EXECUTE : E_COMPILE_EXIT
+    S_EXECUTE --> S_EXECUTE : E_STEP (goal running)
+    S_EXECUTE --> S_IDLE : E_EXECUTE_EXIT_IDLE (goal complete)
+```
 
 | State | Behaviour |
 | ----- | --------- |
@@ -178,4 +189,5 @@ TODO: mermaid diagram here
 | Execute | Runs Cartesian or force control with active targets from action goals. Reads FT sensor data, updates hardware. When all execution flags are cleared (goals completed), transitions back to Idle. |
 
 > [!NOTE]
+> In the current implementation, the compile step is skipped.
 > In the Idle state, the arms are actively controlled (holding position via gravity compensation).
