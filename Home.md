@@ -11,5 +11,4 @@
 
 # Manipulation
 
-- cart. control, force control, ft sensor etc.
-- visualizations of error pub., ft data pub. etc.
+Find all the information on how to control Eddie [[here|Eddie-ROS]].
