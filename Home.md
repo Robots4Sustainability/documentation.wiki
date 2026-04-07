@@ -8,8 +8,7 @@ Based on the derived requirements, we structured the system into a set of functi
 
 This pipeline is illustrated in the following diagram:
 
-TODO
-![Overview Diagram](url)
+<img alt="Full Pipeline" src="https://github.com/user-attachments/assets/ced01105-0734-4603-aa23-3c457fae8d60" />
 
 ## Perception
 
